@@ -7,11 +7,11 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per docker-compose.yml
-- [ ] T002 Initialize Spring Boot projects (ea-metamodel-service, ea-model-service)
-- [ ] T003 Initialize Angular frontend project (ea-frontend)
-- [ ] T004 [P] Configure Dockerfiles per microservizio
-- [ ] T005 [P] Configure docker-compose.yml con tutti i servizi
+- [x] T001 Create project structure per docker-compose.yml
+- [x] T002 Initialize Spring Boot projects (ea-metamodel-service, ea-model-service)
+- [x] T003 Initialize Angular frontend project (ea-frontend)
+- [x] T004 [P] Configure Dockerfiles per microservizio
+- [x] T005 [P] Configure docker-compose.yml con tutti i servizi
 - [ ] T006 Configure SQLite database con schema iniziale
 
 ---
@@ -22,10 +22,10 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Setup database schema migrations (Liquibase/Flyway)
+- [x] T007 Setup database schema migrations (Liquibase/Flyway)
+- [x] T010 Create base entities: User, ObjectType, RelationType, AttributeType
 - [ ] T008 [P] Implement authentication/authorization base (SecurityConfig, JWT)
 - [ ] T009 [P] Setup API routing e middleware struttura
-- [ ] T010 Create base entities: User, ObjectType, RelationType, AttributeType
 - [ ] T011 Configure error handling e logging infrastructure
 - [ ] T012 Setup environment configuration management (application.yml)
 - [ ] T013 [P] Implement CORS e comunicazione inter-services
@@ -50,19 +50,19 @@
 
 ### Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Create ObjectType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/ObjectType.java
-- [ ] T020 [P] [US1] Create RelationType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/RelationType.java
-- [ ] T021 [P] [US1] Create AttributeType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/AttributeType.java
-- [ ] T022 [US1] Implement ObjectTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/ObjectTypeService.java
-- [ ] T023 [US1] Implement RelationTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/RelationTypeService.java
-- [ ] T024 [US1] Implement AttributeTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/AttributeTypeService.java
-- [ ] T025 [US1] Implement ObjectTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/ObjectTypeController.java
-- [ ] T026 [US1] Implement RelationTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/RelationTypeController.java
-- [ ] T027 [US1] Implement AttributeTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/AttributeTypeController.java
+- [x] T019 [P] [US1] Create ObjectType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/ObjectType.java
+- [x] T020 [P] [US1] Create RelationType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/RelationType.java
+- [x] T021 [P] [US1] Create AttributeType entity in backend/ea-metamodel/src/main/java/ea-metamodel/model/AttributeType.java
+- [x] T022 [US1] Implement ObjectTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/ObjectTypeService.java
+- [x] T023 [US1] Implement RelationTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/RelationTypeService.java
+- [x] T024 [US1] Implement AttributeTypeService in backend/ea-metamodel/src/main/java/ea-metamodel/service/AttributeTypeService.java
+- [x] T025 [US1] Implement ObjectTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/ObjectTypeController.java
+- [x] T026 [US1] Implement RelationTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/RelationTypeController.java
+- [x] T027 [US1] Implement AttributeTypeController in backend/ea-metamodel/src/main/java/ea-metamodel/controller/AttributeTypeController.java
 - [ ] T028 [US1] Implement FR-002: attributi default ID, Name, Description
 - [ ] T029 [US1] Implement FR-015: impedisci eliminazione tipo con istanze
 - [ ] T030 [US1] Implement FR-016: preview impatto modifica attributo usato
-- [ ] T031 [US1] Create admin pages in Angular: object-type-list, object-type-edit, relation-type-list, relation-type-edit, attribute-type-list, attribute-type-edit
+- [x] T031 [US1] Create admin pages in Angular: object-type-list, object-type-edit, relation-type-list, relation-type-edit, attribute-type-list, attribute-type-edit
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -82,8 +82,8 @@
 
 ### Implementation for User Story 2
 
-- [ ] T035 [P] [US2] Create ObjectInstance entity in backend/ea-model/src/main/java/ea-model/model/ObjectInstance.java
-- [ ] T036 [P] [US2] Create RelationInstance entity in backend/ea-model/src/main/java/ea-model/model/RelationInstance.java
+- [x] T035 [P] [US2] Create ObjectInstance entity in backend/ea-model/src/main/java/ea-model/model/ObjectInstance.java
+- [x] T036 [P] [US2] Create RelationInstance entity in backend/ea-model/src/main/java/ea-model/model/RelationInstance.java
 - [ ] T037 [P] [US2] Create AttributeValue entity in backend/ea-model/src/main/java/ea-model/model/AttributeValue.java
 - [ ] T038 [US2] Implement ObjectInstanceService in backend/ea-model/src/main/java/ea-model/service/ObjectInstanceService.java
 - [ ] T039 [US2] Implement RelationInstanceService in backend/ea-model/src/main/java/ea-model/service/RelationInstanceService.java
@@ -95,7 +95,7 @@
 - [ ] T045 [US2] Implement FR-012: modifica attributi oggetti
 - [ ] T046 [US2] Implement validazione FR-006: tipi attributo (boolean, text, date, enumerated, integer, decimal)
 - [ ] T047 [US2] Implement FR-007: dominio valori per enumerati
-- [ ] T048 [US2] Create model pages in Angular: object-list, object-detail, object-edit, relation-list
+- [x] T048 [US2] Create model pages in Angular: object-list, object-detail, object-edit, relation-list
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 

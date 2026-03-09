@@ -1,0 +1,14 @@
+.git/
+node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+*.log
+.env*
+*.class
+*.jar
+target/
+*.iml
+.DS_Store
+Thumbs.db

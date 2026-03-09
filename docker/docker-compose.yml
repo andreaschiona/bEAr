@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  db:
+    image: alpine:latest
+    container_name: ea-db
+    volumes:
+      - ./data:/data
+    command: ["tail", "-f", "/dev/null"]
+    networks:
+      - ea-network
+
+  ea-metamodel:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.metamodel
+    container_name: ea-metamodel
+    ports:
+      - "8081:8081"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/ea.db
+      - SPRING_DATASOURCE_DRIVER=org.sqlite.JDBC
+      - SERVER_PORT=8081
+    volumes:
+      - ./data:/data
+    networks:
+      - ea-network
+
+  ea-model:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.model
+    container_name: ea-model
+    ports:
+      - "8082:8082"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/ea.db
+      - SPRING_DATASOURCE_DRIVER=org.sqlite.JDBC
+      - SERVER_PORT=8082
+    volumes:
+      - ./data:/data
+    networks:
+      - ea-network
+
+  ea-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ea-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - ea-metamodel
+      - ea-model
+    networks:
+      - ea-network
+
+networks:
+  ea-network:
+    driver: bridge
