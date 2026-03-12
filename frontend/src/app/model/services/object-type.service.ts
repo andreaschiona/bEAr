@@ -12,7 +12,7 @@ export interface ObjectType {
   providedIn: 'root'
 })
 export class ObjectTypeService {
-  private apiUrl = 'http://localhost:8081/api/object-types';
+  private apiUrl = '/api/metamodel/object-types';
 
   constructor(private http: HttpClient) {}
 

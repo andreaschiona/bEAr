@@ -11,7 +11,7 @@ import { userService } from '../../core/user.service';
   imports: [CommonModule, RouterLink],
   template: `
     <div class="list-header">
-      <a routerLink="/model/home" class="back-link">&larr; Torna ai tipi</a>
+      <a routerLink="/model" class="back-link">&larr; Torna ai tipi</a>
       <h1 *ngIf="selectedType">{{ selectedType.name }}</h1>
       <h1 *ngIf="!selectedType">Tutti gli oggetti</h1>
       <a *ngIf="selectedType && canEdit" [routerLink]="['/model/objects/new']" [queryParams]="{typeId: selectedType.id}" class="btn">Nuovo {{ selectedType.name }}</a>
@@ -79,10 +79,17 @@ export class ObjectListComponent implements OnInit {
         this.loadTypeByName(typeName);
       } else if (typeId) {
         this.typeId = +typeId;
+        this.loadTypeById(this.typeId);
         this.loadObjects();
       } else {
         this.loadObjects();
       }
+    });
+  }
+
+  loadTypeById(id: number) {
+    this.objectTypeService.getById(id).subscribe(type => {
+      this.selectedType = type;
     });
   }
 

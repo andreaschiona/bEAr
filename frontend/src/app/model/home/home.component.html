@@ -8,7 +8,7 @@
 
   <div *ngIf="!loading && !error" class="type-grid">
     <a *ngFor="let type of objectTypes" 
-       [routerLink]="['/model']" 
+       [routerLink]="['/model/list']" 
        [queryParams]="{typeId: type.id}"
        class="type-card">
       <h2>{{ type.name }}</h2>

@@ -11,7 +11,7 @@ export interface ModelObject {
 
 @Injectable({ providedIn: 'root' })
 export class ModelService {
-  private baseUrl = '/api/objects';
+  private baseUrl = '/api/model/objects';
 
   constructor(private http: HttpClient) {}
 
