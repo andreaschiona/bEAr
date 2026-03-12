@@ -14,6 +14,10 @@ export const MODEL_ROUTES: Routes = [
     loadComponent: () => import('./object-edit/object-edit.component').then(m => m.ObjectEditComponent)
   },
   { 
+    path: 'objects/:id/edit', 
+    loadComponent: () => import('./object-edit/object-edit.component').then(m => m.ObjectEditComponent)
+  },
+  { 
     path: 'objects/:id', 
     loadComponent: () => import('./object-detail/object-detail.component').then(m => m.ObjectDetailComponent)
   }

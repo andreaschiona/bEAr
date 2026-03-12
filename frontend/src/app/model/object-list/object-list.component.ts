@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { ModelService, ModelObject } from '../../core/model.service';
 import { ObjectTypeService, ObjectType } from '../services/object-type.service';
+import { userService } from '../../core/user.service';
 
 @Component({
   selector: 'app-object-list',
@@ -13,7 +14,7 @@ import { ObjectTypeService, ObjectType } from '../services/object-type.service';
       <a routerLink="/model/home" class="back-link">&larr; Torna ai tipi</a>
       <h1 *ngIf="selectedType">{{ selectedType.name }}</h1>
       <h1 *ngIf="!selectedType">Tutti gli oggetti</h1>
-      <a *ngIf="selectedType" [routerLink]="['/model/objects/new']" [queryParams]="{typeId: selectedType.id}" class="btn">Nuovo {{ selectedType.name }}</a>
+      <a *ngIf="selectedType && canEdit" [routerLink]="['/model/objects/new']" [queryParams]="{typeId: selectedType.id}" class="btn">Nuovo {{ selectedType.name }}</a>
     </div>
 
     <div *ngIf="loading" class="loading">Caricamento...</div>
@@ -60,6 +61,7 @@ export class ObjectListComponent implements OnInit {
   selectedType: ObjectType | null = null;
   loading = true;
   typeId: number | null = null;
+  canEdit = userService.hasEditAccess();
 
   constructor(
     private service: ModelService,

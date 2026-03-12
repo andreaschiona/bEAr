@@ -3,33 +3,40 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModelService, ModelObject } from '../../core/model.service';
+import { userService } from '../../core/user.service';
 
 @Component({
   selector: 'app-object-edit',
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <h1>{{ isNew ? 'Nuovo' : 'Modifica' }} Oggetto</h1>
-    <form (ngSubmit)="save()">
-      <div>
-        <label>Tipo:</label>
-        <select [(ngModel)]="object.objectTypeId" name="objectTypeId" required>
-          <option [value]="1">Application</option>
-          <option [value]="2">Technology</option>
-          <option [value]="3">Actor</option>
-        </select>
-      </div>
-      <div>
-        <label>Nome:</label>
-        <input [(ngModel)]="object.name" name="name" required>
-      </div>
-      <div>
-        <label>Descrizione:</label>
-        <textarea [(ngModel)]="object.description" name="description"></textarea>
-      </div>
-      <button type="submit" [disabled]="!object.name">Salva</button>
-      <button type="button" (click)="cancel()">Annulla</button>
-    </form>
+    <div *ngIf="!canEdit" class="error">
+      <p>Non hai i permessi per modificare o creare oggetti.</p>
+      <a routerLink="/model">Torna alla lista</a>
+    </div>
+    <div *ngIf="canEdit">
+      <h1>{{ isNew ? 'Nuovo' : 'Modifica' }} Oggetto</h1>
+      <form (ngSubmit)="save()">
+        <div>
+          <label>Tipo:</label>
+          <select [(ngModel)]="object.objectTypeId" name="objectTypeId" required>
+            <option [value]="1">Application</option>
+            <option [value]="2">Technology</option>
+            <option [value]="3">Actor</option>
+          </select>
+        </div>
+        <div>
+          <label>Nome:</label>
+          <input [(ngModel)]="object.name" name="name" required>
+        </div>
+        <div>
+          <label>Descrizione:</label>
+          <textarea [(ngModel)]="object.description" name="description"></textarea>
+        </div>
+        <button type="submit" [disabled]="!object.name">Salva</button>
+        <button type="button" (click)="cancel()">Annulla</button>
+      </form>
+    </div>
   `,
   styles: [`
     form { max-width: 500px; }
@@ -37,12 +44,14 @@ import { ModelService, ModelObject } from '../../core/model.service';
     label { display: block; margin-bottom: 0.5rem; }
     input, textarea, select { width: 100%; padding: 0.5rem; }
     button { margin-right: 0.5rem; padding: 0.5rem 1rem; }
+    .error { color: #dc3545; }
   `]
 })
 export class ObjectEditComponent implements OnInit {
   object: ModelObject = { objectTypeId: 1, name: '', description: '' };
   isNew = true;
   returnTypeId: number | null = null;
+  canEdit = userService.hasEditAccess();
 
   constructor(
     private service: ModelService,

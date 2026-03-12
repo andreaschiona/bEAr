@@ -5,6 +5,14 @@
 **Status**: Draft  
 **Input**: User description: "Accedendo alla pagina con la lista degli oggetti di un certo tipo deve essere possibile per utenti con profilo EDITOR o ADMIN: creare nuovi oggetti di quel tipo; modificare un particolare oggetto; eliminare un particolare oggetto"
 
+## Clarifications
+
+### Session 2026-03-12
+
+- Q: Come gestire l'eliminazione di un oggetto con relazioni? → A: Eliminazione cascata (rimuove anche le relazioni)
+- Q: Come gestire modifiche concorrenti allo stesso oggetto? → A: Last-write-wins (l'ultima modifica vince)
+- Q: Cosa succede se l'utente perde la sessione durante la creazione? → A: I dati vengono persi, l'utente deve ricominciare
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Creazione nuovi oggetti (Priority: P1)
@@ -72,9 +80,9 @@ Solo gli utenti con profilo EDITOR o ADMIN possono eseguire operazioni di modifi
 
 ### Edge Cases
 
-- Cosa succede quando si tenta di eliminare un oggetto che ha relazioni con altri oggetti?
-- Cosa succede quando due utenti modificano lo stesso oggetto contemporaneamente?
-- Cosa succede se l'utente perde la sessione durante la creazione di un oggetto?
+- ~~Cosa succede quando si tenta di eliminare un oggetto che ha relazioni con altri oggetti?~~ → Risolto: Eliminazione cascata
+- ~~Cosa succede quando due utenti modificano lo stesso oggetto contemporaneamente?~~ → Risolto: Last-write-wins
+- ~~Cosa succede se l'utente perde la sessione durante la creazione di un oggetto?~~ → Risolto: I dati vengono persi
 
 ## Requirements *(mandatory)*
 
@@ -84,6 +92,7 @@ Solo gli utenti con profilo EDITOR o ADMIN possono eseguire operazioni di modifi
 - **FR-002**: Il sistema DEVE permettere agli utenti EDITOR/ADMIN di modificare oggetti esistenti
 - **FR-003**: Il sistema DEVE permettere solo agli utenti ADMIN di eliminare oggetti
 - **FR-004**: Il sistema DEVE mostrare un messaggio di conferma prima dell'eliminazione
+- **FR-004b**: Il sistema DEVE eliminare automaticamente le relazioni associate all'oggetto (eliminazione cascata)
 - **FR-005**: Gli utenti VIEWER NON devono vedere i pulsanti di creazione, modifica e eliminazione
 - **FR-006**: Il sistema DEVE validare i campi obbligatori (nome) prima del salvataggio
 - **FR-007**: Dopo la creazione/modifica/eliminazione, l'utente DEVE essere reindirizzato alla lista oggetti aggiornata
