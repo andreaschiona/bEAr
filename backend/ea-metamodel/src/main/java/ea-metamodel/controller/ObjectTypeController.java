@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/object-types")
+@CrossOrigin(origins = "*")
 public class ObjectTypeController {
 
     private final ObjectTypeService service;

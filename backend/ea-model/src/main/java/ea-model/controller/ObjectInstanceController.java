@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/objects")
+
 public class ObjectInstanceController {
 
     private final ObjectInstanceService service;

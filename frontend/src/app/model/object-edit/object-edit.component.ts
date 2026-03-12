@@ -12,6 +12,14 @@ import { ModelService, ModelObject } from '../../core/model.service';
     <h1>{{ isNew ? 'Nuovo' : 'Modifica' }} Oggetto</h1>
     <form (ngSubmit)="save()">
       <div>
+        <label>Tipo:</label>
+        <select [(ngModel)]="object.objectTypeId" name="objectTypeId" required>
+          <option [value]="1">Application</option>
+          <option [value]="2">Technology</option>
+          <option [value]="3">Actor</option>
+        </select>
+      </div>
+      <div>
         <label>Nome:</label>
         <input [(ngModel)]="object.name" name="name" required>
       </div>
@@ -27,13 +35,14 @@ import { ModelService, ModelObject } from '../../core/model.service';
     form { max-width: 500px; }
     div { margin-bottom: 1rem; }
     label { display: block; margin-bottom: 0.5rem; }
-    input, textarea { width: 100%; padding: 0.5rem; }
+    input, textarea, select { width: 100%; padding: 0.5rem; }
     button { margin-right: 0.5rem; padding: 0.5rem 1rem; }
   `]
 })
 export class ObjectEditComponent implements OnInit {
   object: ModelObject = { objectTypeId: 1, name: '', description: '' };
   isNew = true;
+  returnTypeId: number | null = null;
 
   constructor(
     private service: ModelService,
@@ -42,6 +51,13 @@ export class ObjectEditComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      if (params['typeId']) {
+        this.object.objectTypeId = +params['typeId'];
+        this.returnTypeId = +params['typeId'];
+      }
+    });
+
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isNew = false;
@@ -50,14 +66,28 @@ export class ObjectEditComponent implements OnInit {
   }
 
   save() {
+    const navigateTo = this.returnTypeId 
+      ? ['/model'] 
+      : ['/model'];
+    const queryParams = this.returnTypeId 
+      ? { typeId: this.returnTypeId } 
+      : {};
+
     if (this.isNew) {
-      this.service.createObject(this.object).subscribe(() => this.router.navigate(['/model']));
+      this.service.createObject(this.object).subscribe(() => {
+        this.router.navigate(navigateTo, { queryParams });
+      });
     } else {
-      this.service.updateObject(this.object.id!, this.object).subscribe(() => this.router.navigate(['/model']));
+      this.service.updateObject(this.object.id!, this.object).subscribe(() => {
+        this.router.navigate(navigateTo, { queryParams });
+      });
     }
   }
 
   cancel() {
-    this.router.navigate(['/model']);
+    const queryParams = this.returnTypeId 
+      ? { typeId: this.returnTypeId } 
+      : {};
+    this.router.navigate(['/model'], { queryParams });
   }
 }

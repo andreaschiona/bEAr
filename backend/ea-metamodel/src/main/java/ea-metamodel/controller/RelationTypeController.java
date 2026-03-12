@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/relation-types")
+@CrossOrigin(origins = "*")
 public class RelationTypeController {
 
     private final RelationTypeService service;

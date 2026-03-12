@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/attribute-types")
+@CrossOrigin(origins = "*")
 public class AttributeTypeController {
 
     private final AttributeTypeService service;
