@@ -1,0 +1,12 @@
+.git
+.gitignore
+.vscode
+.idea
+*.md
+LICENSE
+README
+data
+docker
+.specify
+.opencode
+get-docker.sh

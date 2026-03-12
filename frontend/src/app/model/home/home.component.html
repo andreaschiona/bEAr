@@ -1,0 +1,22 @@
+<div class="home-container">
+  <h1>Navigazione Enterprise Architecture</h1>
+  <p class="subtitle">Seleziona un tipo di oggetto per visualizzare gli elementi del modello</p>
+
+  <div *ngIf="loading" class="loading">Caricamento...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="type-grid">
+    <a *ngFor="let type of objectTypes" 
+       [routerLink]="['/model/list']" 
+       [queryParams]="{typeId: type.id}"
+       class="type-card">
+      <h2>{{ type.name }}</h2>
+      <p>{{ type.description }}</p>
+    </a>
+  </div>
+
+  <div *ngIf="!loading && !error && objectTypes.length === 0" class="empty">
+    Nessun tipo di oggetto disponibile
+  </div>
+</div>
