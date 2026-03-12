@@ -3,6 +3,10 @@ import { Routes } from '@angular/router';
 export const MODEL_ROUTES: Routes = [
   { 
     path: '', 
+    loadComponent: () => import('./object-list/object-list.component').then(m => m.ObjectListComponent)
+  },
+  { 
+    path: 'home', 
     loadComponent: () => import('./home/home.component').then(m => m.HomeComponent)
   },
   { 

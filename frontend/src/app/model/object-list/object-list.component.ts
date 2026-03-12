@@ -10,7 +10,7 @@ import { ObjectTypeService, ObjectType } from '../services/object-type.service';
   imports: [CommonModule, RouterLink],
   template: `
     <div class="list-header">
-      <a routerLink="/model" class="back-link">&larr; Torna ai tipi</a>
+      <a routerLink="/model/home" class="back-link">&larr; Torna ai tipi</a>
       <h1 *ngIf="selectedType">{{ selectedType.name }}</h1>
       <h1 *ngIf="!selectedType">Tutti gli oggetti</h1>
       <a *ngIf="selectedType" [routerLink]="['/model/objects/new']" [queryParams]="{typeId: selectedType.id}" class="btn">Nuovo {{ selectedType.name }}</a>

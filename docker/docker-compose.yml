@@ -12,7 +12,7 @@ services:
 
   ea-metamodel:
     build:
-      context: ./backend
+      context: ../backend
       dockerfile: Dockerfile.metamodel
     container_name: ea-metamodel
     ports:
@@ -30,7 +30,7 @@ services:
 
   ea-model:
     build:
-      context: ./backend
+      context: ../backend
       dockerfile: Dockerfile.model
     container_name: ea-model
     ports:
@@ -48,7 +48,7 @@ services:
 
   ea-frontend:
     build:
-      context: ./frontend
+      context: ../frontend
       dockerfile: Dockerfile
     container_name: ea-frontend
     ports:
